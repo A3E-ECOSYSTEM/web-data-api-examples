@@ -1,0 +1,4 @@
+*.csv
+results*.json
+__pycache__/
+.env

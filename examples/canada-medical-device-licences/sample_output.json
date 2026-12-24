@@ -1,0 +1,26 @@
+{
+  "licenceNumber": 116636,
+  "licenceName": "BEGRAFT STENT GRAFT SYSTEM",
+  "licenceType": "Device Family",
+  "riskClass": 4,
+  "licenceStatus": "Active",
+  "firstLicensedDate": "2026-11-20",
+  "endDate": null,
+  "companyId": 165576,
+  "companyName": "BENTLEY INNOMED GMBH",
+  "companyAddress": "Lotzenaecker 3",
+  "companyCity": "Hechingen",
+  "companyRegion": null,
+  "companyPostalCode": "72379",
+  "companyCountry": "DE",
+  "matchedDevices": [
+    {
+      "deviceId": 1087937,
+      "tradeName": "BEGRAFT STENT GRAFT SYSTEM",
+      "firstLicensed": "2026-11-20",
+      "endDate": null
+    }
+  ],
+  "dataRefreshed": "2026-12-23",
+  "sourceUrl": "https://health-products.canada.ca/mdall-limh/"
+}

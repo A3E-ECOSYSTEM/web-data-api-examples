@@ -1,0 +1,10 @@
+{
+  "provinces": [
+    "ON"
+  ],
+  "recipientTypes": [
+    "F"
+  ],
+  "minValue": 50000,
+  "maxItems": 10
+}

@@ -1,0 +1,64 @@
+{
+  "inputUrl": "https://apify.com/",
+  "website": "https://apify.com/",
+  "domain": "apify.com",
+  "companyName": "Apify",
+  "pageTitle": "Apify: Marketplace of ready-to-run tools for AI",
+  "description": "Thousands of tools to automate your business. Get real-time web data, track competitors, generate leads, and integrate your apps and AI agents.",
+  "emails": [
+    "support@apify.com",
+    "outreach@apify.com",
+    "events@apify.com",
+    "hello@apify.com"
+  ],
+  "primaryEmail": "support@apify.com",
+  "phones": [],
+  "primaryPhone": null,
+  "facebook": [],
+  "instagram": [],
+  "linkedin": [
+    "http://linkedin.com/company/apify",
+    "https://www.linkedin.com/company/apify"
+  ],
+  "twitter": [
+    "https://x.com/apify"
+  ],
+  "youtube": [],
+  "tiktok": [
+    "https://www.tiktok.com/@apifytech",
+    "https://www.tiktok.com/@apifyoffice"
+  ],
+  "pinterest": [],
+  "github": [
+    "https://github.com/apify"
+  ],
+  "threads": [],
+  "whatsapp": [],
+  "telegram": [],
+  "discord": [
+    "https://discord.com/invite/jyEM2PRvMU",
+    "https://discord.gg/w3e2v7rWDw"
+  ],
+  "yelp": [],
+  "contactPageUrl": "https://apify.com/contact",
+  "emailSources": [
+    {
+      "email": "support@apify.com",
+      "foundOn": "https://apify.com/"
+    },
+    {
+      "email": "outreach@apify.com",
+      "foundOn": "https://apify.com/contact"
+    },
+    {
+      "email": "events@apify.com",
+      "foundOn": "https://apify.com/contact"
+    },
+    {
+      "email": "hello@apify.com",
+      "foundOn": "https://apify.com/contact"
+    }
+  ],
+  "pagesCrawled": 5,
+  "scrapedAt": "2026-12-24T10:21:39.497Z"
+}

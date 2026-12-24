@@ -1,0 +1,23 @@
+{
+  "permitNumber": "26 285936 BLD",
+  "revisionNumber": "00",
+  "permitType": "New Houses",
+  "structureType": "3+ Unit - Detached",
+  "work": "New Building",
+  "status": "Application Acceptable",
+  "address": "414 MELROSE ST, Toronto, ON",
+  "postalPrefix": "M8Z",
+  "wardGrid": "W0332",
+  "geoId": "1018312",
+  "applicationDate": "2026-12-21",
+  "issuedDate": null,
+  "completedDate": null,
+  "description": "Proposal to construct new 3-storey detached fourplex with basement, front porch, rear deck and side balconies. Existing dwelling to be demolished. Rear yard...",
+  "currentUse": "Sfd Detached",
+  "proposedUse": "Fourplex With Garden Suite",
+  "dwellingUnitsCreated": 4,
+  "dwellingUnitsLost": 0,
+  "estimatedConstructionCost": 1500000,
+  "builderName": "(in your results)",
+  "sourceUrl": "https://open.toronto.ca/dataset/building-permits-active-permits/"
+}

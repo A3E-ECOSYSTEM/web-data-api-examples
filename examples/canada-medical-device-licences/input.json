@@ -1,0 +1,11 @@
+{
+  "searchTerms": [
+    "stent"
+  ],
+  "riskClasses": [
+    "3",
+    "4"
+  ],
+  "activeOnly": true,
+  "maxItems": 10
+}

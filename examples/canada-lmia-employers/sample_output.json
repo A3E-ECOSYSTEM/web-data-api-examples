@@ -1,0 +1,17 @@
+{
+  "quarter": "2026Q2",
+  "employer": "11844377 Canada Inc.",
+  "address": "BRAMPTON, ON L6X 0Y6",
+  "city": "BRAMPTON",
+  "provinceCode": "ON",
+  "province": "Ontario",
+  "postalCode": "L6X 0Y6",
+  "programStream": "High Wage",
+  "occupation": "73300-Transport truck drivers",
+  "nocCode": "73300",
+  "nocTitle": "Transport truck drivers",
+  "incorporateStatus": "Unknown",
+  "approvedLmias": 1,
+  "approvedPositions": 1,
+  "sourceUrl": "https://open.canada.ca/data/dataset/90fed587-1364-4f33-a9ee-208181dc0b97/resource/2b94f80d-fa27-4d2e-9b90-6f67fe69bf50/download/tfwp_2026q2_pos_en.xlsx"
+}

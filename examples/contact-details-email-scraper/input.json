@@ -1,0 +1,7 @@
+{
+  "websites": [
+    "https://www.sweetgreen.com",
+    "https://apify.com"
+  ],
+  "maxPagesPerSite": 5
+}

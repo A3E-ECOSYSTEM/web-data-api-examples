@@ -1,0 +1,20 @@
+{
+  "establishmentId": "001Vo00002Ho2IMIAZ",
+  "legacyEstablishmentId": null,
+  "establishmentName": "A & W CANADA",
+  "address": "642 Church St M4Y 2G3",
+  "postalCode": "M4Y 2G3",
+  "phone": "(in your results)",
+  "inspectionDate": "2026-12-23",
+  "inspectionStatus": "Pass",
+  "observation": "No infractions were observed under the Food Premises Regulation during an inspection.",
+  "infraction": null,
+  "deficiency": null,
+  "severity": null,
+  "outcome": null,
+  "outcomeDate": null,
+  "amountFined": null,
+  "latitude": 43.669976695,
+  "longitude": -79.3829738,
+  "sourceUrl": "https://open.toronto.ca/dataset/dinesafe/"
+}

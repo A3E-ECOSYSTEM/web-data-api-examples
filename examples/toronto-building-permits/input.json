@@ -1,0 +1,7 @@
+{
+  "permitTypes": [
+    "New Houses"
+  ],
+  "minEstimatedCost": 500000,
+  "maxItems": 10
+}

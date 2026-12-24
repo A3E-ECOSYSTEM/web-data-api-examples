@@ -1,0 +1,11 @@
+{
+  "quarters": 4,
+  "provinces": [
+    "ON",
+    "BC"
+  ],
+  "nocCodes": [
+    "73300"
+  ],
+  "maxItems": 10
+}

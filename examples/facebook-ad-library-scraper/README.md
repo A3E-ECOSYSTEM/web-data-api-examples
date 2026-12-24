@@ -6,6 +6,13 @@ Ad copy, headlines, images, videos, landing pages, CTAs, platforms and days runn
 
 Guide: [step-by-step walkthrough](https://a3eecosystem.com/blog/export-meta-ad-library-ads?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Export US political ads with spend and impressions](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/us-political-ads-spend-and-impressions?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find long-running Facebook video ads in your niche](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/long-running-video-ads-by-niche?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

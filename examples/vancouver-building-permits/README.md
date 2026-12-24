@@ -4,6 +4,14 @@ Issue date, project value, type of work, address, local area, description, appli
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/vancouver-building-permits?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Get leads from new building permits in Vancouver](https://apify.com/a3eautomatehub/vancouver-building-permits/examples/vancouver-new-building-permits?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Track demolition permits in Vancouver](https://apify.com/a3eautomatehub/vancouver-building-permits/examples/vancouver-demolition-permits?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find Vancouver construction projects over $1 million](https://apify.com/a3eautomatehub/vancouver-building-permits/examples/vancouver-projects-over-1-million?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

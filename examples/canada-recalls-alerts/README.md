@@ -4,6 +4,15 @@ Vehicle, food, consumer product, medical device and health product recalls in on
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canada-recalls-alerts?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Find Canadian food recalls for undeclared allergens](https://apify.com/a3eautomatehub/canada-recalls-alerts/examples/canada-food-allergen-recalls?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Track Canadian vehicle recalls by make](https://apify.com/a3eautomatehub/canada-recalls-alerts/examples/canada-vehicle-recalls-by-make?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Monitor Health Canada medical device recalls](https://apify.com/a3eautomatehub/canada-recalls-alerts/examples/health-canada-medical-device-recalls?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Check children's product recalls in Canada](https://apify.com/a3eautomatehub/canada-recalls-alerts/examples/canada-children-product-recalls?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

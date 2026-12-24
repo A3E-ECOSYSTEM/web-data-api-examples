@@ -6,6 +6,14 @@ Permit type, work, status, address, dates, construction cost, new dwelling units
 
 Guide: [step-by-step walkthrough](https://a3eecosystem.com/blog/pull-toronto-building-permit-data?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Get leads from new house permits in Toronto](https://apify.com/a3eautomatehub/toronto-building-permits/examples/toronto-new-house-permits?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find restaurant construction projects in Toronto](https://apify.com/a3eautomatehub/toronto-building-permits/examples/toronto-restaurant-construction-projects?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find Toronto construction projects over $1 million](https://apify.com/a3eautomatehub/toronto-building-permits/examples/toronto-projects-over-1-million?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

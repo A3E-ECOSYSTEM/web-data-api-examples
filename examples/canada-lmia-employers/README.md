@@ -4,6 +4,15 @@ Employers with a positive LMIA by quarter: address, province, program stream, NO
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canada-lmia-employers?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Find Canadian farms with LMIA approval](https://apify.com/a3eautomatehub/canada-lmia-employers/examples/lmia-farm-employers-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find employers with LMIA approval for truck drivers](https://apify.com/a3eautomatehub/canada-lmia-employers/examples/lmia-truck-driver-employers-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [List Global Talent Stream employers in Canada](https://apify.com/a3eautomatehub/canada-lmia-employers/examples/global-talent-stream-employers-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find restaurants with LMIA approval for cooks](https://apify.com/a3eautomatehub/canada-lmia-employers/examples/lmia-restaurant-employers-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

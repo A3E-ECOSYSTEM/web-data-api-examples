@@ -4,6 +4,14 @@ Status, ingredients and strengths, dosage form, route, schedule, ATC class and p
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/health-canada-drug-products?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Look up Canadian drug details by DIN in bulk](https://apify.com/a3eautomatehub/health-canada-drug-products/examples/din-lookup-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [List every semaglutide product approved in Canada](https://apify.com/a3eautomatehub/health-canada-drug-products/examples/semaglutide-products-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find generic versions of a drug sold in Canada](https://apify.com/a3eautomatehub/health-canada-drug-products/examples/generic-drug-versions-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

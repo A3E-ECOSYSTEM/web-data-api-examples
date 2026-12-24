@@ -4,6 +4,14 @@ Open federal tenders with closing dates, categories, regions, codes, buyer conta
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canadabuys-tender-notices?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Find open IT and software tenders in Canada](https://apify.com/a3eautomatehub/canadabuys-tender-notices/examples/open-it-software-tenders-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find open construction tenders in Canada](https://apify.com/a3eautomatehub/canadabuys-tender-notices/examples/open-construction-tenders-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find government service contracts open in Ontario](https://apify.com/a3eautomatehub/canadabuys-tender-notices/examples/ontario-government-service-contracts?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

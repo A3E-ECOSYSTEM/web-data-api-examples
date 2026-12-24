@@ -6,6 +6,12 @@ Emails, phone numbers and social profiles, one row per website. US$2.00 per 1,00
 
 Guide: [step-by-step walkthrough](https://a3eecosystem.com/blog/get-emails-and-phone-numbers-from-company-websites?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Get emails and phone numbers for a list of companies](https://apify.com/a3eautomatehub/contact-details-email-scraper/examples/emails-and-phones-from-company-websites?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

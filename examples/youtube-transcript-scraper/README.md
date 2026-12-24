@@ -6,6 +6,13 @@ Full transcript, timestamps, title, channel, duration and views for any list of 
 
 Guide: [step-by-step walkthrough](https://a3eecosystem.com/blog/get-youtube-video-transcripts-in-bulk?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Convert YouTube videos to text in bulk](https://apify.com/a3eautomatehub/youtube-transcript-scraper/examples/youtube-videos-to-text?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Get a YouTube video's transcript in Spanish](https://apify.com/a3eautomatehub/youtube-transcript-scraper/examples/youtube-transcript-in-spanish?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

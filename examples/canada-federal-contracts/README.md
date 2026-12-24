@@ -4,6 +4,14 @@ Contracts over $10,000: vendor, value, department, description, procurement meth
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canada-federal-contracts?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [See Canadian federal software contracts over $100,000](https://apify.com/a3eautomatehub/canada-federal-contracts/examples/federal-software-contracts-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Track National Defence contracts in Canada](https://apify.com/a3eautomatehub/canada-federal-contracts/examples/national-defence-contracts-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [See what a vendor sells to the Canadian government](https://apify.com/a3eautomatehub/canada-federal-contracts/examples/vendor-federal-contracts-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

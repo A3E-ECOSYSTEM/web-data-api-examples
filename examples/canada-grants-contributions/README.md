@@ -4,6 +4,14 @@ Recipient, amount, program, department, location, dates and description of feder
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canada-grants-contributions?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Find companies funded by the Canadian government](https://apify.com/a3eautomatehub/canada-grants-contributions/examples/companies-funded-by-canadian-government?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Track Canadian government funding for AI projects](https://apify.com/a3eautomatehub/canada-grants-contributions/examples/ai-grants-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find Ontario non-profits with federal funding](https://apify.com/a3eautomatehub/canada-grants-contributions/examples/ontario-nonprofit-federal-funding?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

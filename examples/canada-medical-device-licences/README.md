@@ -4,6 +4,13 @@ Licence number, risk class, status, first licence date and manufacturer with add
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/canada-medical-device-licences?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [Find Class 3 and 4 medical device licences in Canada](https://apify.com/a3eautomatehub/canada-medical-device-licences/examples/class-3-4-medical-device-licences-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [See which glucose monitors are licensed in Canada](https://apify.com/a3eautomatehub/canada-medical-device-licences/examples/glucose-monitors-licensed-in-canada?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

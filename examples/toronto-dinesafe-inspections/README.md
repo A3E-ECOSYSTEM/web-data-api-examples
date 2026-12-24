@@ -4,6 +4,13 @@ Food premises inspection results, infractions, severity, fines, address and coor
 
 **[Run it on Apify](https://apify.com/a3eautomatehub/toronto-dinesafe-inspections?utm_source=github&utm_medium=readme&utm_campaign=examples)**
 
+## Ready-made setups
+
+Open one, press start, then change the filters:
+
+- [List Toronto restaurants closed by health inspectors](https://apify.com/a3eautomatehub/toronto-dinesafe-inspections/examples/toronto-restaurants-closed-by-health-inspectors?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find DineSafe conditional passes in downtown Toronto](https://apify.com/a3eautomatehub/toronto-dinesafe-inspections/examples/dinesafe-conditional-pass-downtown-toronto?utm_source=github&utm_medium=readme&utm_campaign=examples)
+
 ## Input
 
 ```json

@@ -1,7 +1,11 @@
 {
   "videos": [
-    "https://www.youtube.com/watch?v=aircAruvnKk",
     "https://www.youtube.com/watch?v=8jPQjjsBbIc"
   ],
-  "includeTimestamps": true
+  "playlists": [
+    "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"
+  ],
+  "maxVideosPerSource": 5,
+  "includeTimestamps": true,
+  "includeSrt": true
 }

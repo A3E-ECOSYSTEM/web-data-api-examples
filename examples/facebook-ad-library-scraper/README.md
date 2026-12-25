@@ -12,6 +12,10 @@ Open one, press start, then change the filters:
 
 - [Export US political ads with spend and impressions](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/us-political-ads-spend-and-impressions?utm_source=github&utm_medium=readme&utm_campaign=examples)
 - [Find long-running Facebook video ads in your niche](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/long-running-video-ads-by-niche?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [See every Facebook ad a competitor is running](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/competitor-facebook-ads?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Get Facebook Ad Library videos in bulk](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/facebook-ad-library-video-downloader?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find dropshipping product ads on Facebook](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/dropshipping-product-ads?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find local businesses running Facebook ads](https://apify.com/a3eautomatehub/facebook-ad-library-scraper/examples/local-businesses-running-facebook-ads?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
 ## Input
 

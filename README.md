@@ -15,7 +15,7 @@ python run_actor.py examples/youtube-transcript-scraper --csv transcripts.csv
 
 | Actor | What you get | Price | Example |
 |---|---|---|---|
-| [YouTube Transcript Scraper](https://apify.com/a3eautomatehub/youtube-transcript-scraper?utm_source=github&utm_medium=readme&utm_campaign=examples) | Full transcript, timestamps, title, channel, duration and views for any list of videos or Shorts | US$1.50 per 1,000 results | [code](examples/youtube-transcript-scraper) |
+| [YouTube Transcript Scraper](https://apify.com/a3eautomatehub/youtube-transcript-scraper?utm_source=github&utm_medium=readme&utm_campaign=examples) | Full transcripts, timestamps and SRT or VTT subtitles for videos, Shorts, playlists and whole channels | US$1.50 per 1,000 results | [code](examples/youtube-transcript-scraper) |
 | [Facebook (Meta) Ad Library Scraper](https://apify.com/a3eautomatehub/facebook-ad-library-scraper?utm_source=github&utm_medium=readme&utm_campaign=examples) | Ad copy, headlines, images, videos, landing pages, CTAs, platforms and days running for every ad | US$0.50 per 1,000 results | [code](examples/facebook-ad-library-scraper) |
 | [Website Email and Contact Scraper](https://apify.com/a3eautomatehub/contact-details-email-scraper?utm_source=github&utm_medium=readme&utm_campaign=examples) | Emails, phone numbers and social profiles, one row per website | US$2.00 per 1,000 results | [code](examples/contact-details-email-scraper) |
 

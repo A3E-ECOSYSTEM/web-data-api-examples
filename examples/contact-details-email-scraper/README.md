@@ -11,6 +11,9 @@ Guide: [step-by-step walkthrough](https://a3eecosystem.com/blog/get-emails-and-p
 Open one, press start, then change the filters:
 
 - [Get emails and phone numbers for a list of companies](https://apify.com/a3eautomatehub/contact-details-email-scraper/examples/emails-and-phones-from-company-websites?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Extract email addresses from website URLs](https://apify.com/a3eautomatehub/contact-details-email-scraper/examples/email-extractor-from-website-url?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Find social media profiles from company websites](https://apify.com/a3eautomatehub/contact-details-email-scraper/examples/social-media-links-from-websites?utm_source=github&utm_medium=readme&utm_campaign=examples)
+- [Get phone numbers from local business websites](https://apify.com/a3eautomatehub/contact-details-email-scraper/examples/phone-numbers-from-business-websites?utm_source=github&utm_medium=readme&utm_campaign=examples)
 
 ## Input
 

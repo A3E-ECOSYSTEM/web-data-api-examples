@@ -39,6 +39,29 @@ python run_actor.py examples/youtube-transcript-scraper --csv transcripts.csv
 | [Vancouver Building Permits](https://apify.com/a3eautomatehub/vancouver-building-permits?utm_source=github&utm_medium=readme&utm_campaign=examples) | Issue date, project value, type of work, address, local area, description, applicant and contractor | US$3.00 per 1,000 results | [code](examples/vancouver-building-permits) |
 | [Toronto DineSafe Inspections](https://apify.com/a3eautomatehub/toronto-dinesafe-inspections?utm_source=github&utm_medium=readme&utm_campaign=examples) | Food premises inspection results, infractions, severity, fines, address and coordinates | US$2.00 per 1,000 results | [code](examples/toronto-dinesafe-inspections) |
 
+## Use it from an MCP client
+
+Claude, Cursor, VS Code and other MCP clients can call these Actors as tools. Add the servers you want, then sign in with your Apify account when asked. They are listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) under `com.a3eecosystem`.
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcripts": {
+      "url": "https://mcp.apify.com/?tools=a3eautomatehub/youtube-transcript-scraper"
+    },
+    "meta-ad-library": {
+      "url": "https://mcp.apify.com/?tools=a3eautomatehub/facebook-ad-library-scraper"
+    },
+    "website-contacts": {
+      "url": "https://mcp.apify.com/?tools=a3eautomatehub/contact-details-email-scraper"
+    },
+    "canada-open-data": {
+      "url": "https://mcp.apify.com/?tools=a3eautomatehub/canada-federal-contracts,a3eautomatehub/canadabuys-tender-notices,a3eautomatehub/canada-grants-contributions,a3eautomatehub/canada-lmia-employers,a3eautomatehub/toronto-building-permits,a3eautomatehub/vancouver-building-permits,a3eautomatehub/toronto-dinesafe-inspections,a3eautomatehub/canada-recalls-alerts,a3eautomatehub/health-canada-drug-products,a3eautomatehub/canada-medical-device-licences"
+    }
+  }
+}
+```
+
 ## Use it your way
 
 - **Schedules:** run any Actor daily or weekly from Apify Console and receive only fresh results.

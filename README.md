@@ -62,6 +62,12 @@ Claude, Cursor, VS Code and other MCP clients can call these Actors as tools. Ad
 }
 ```
 
+## n8n workflows
+
+Import the JSON into n8n (Workflows > Import from file), add your Apify credential and activate. Each workflow was run end to end before it was added.
+
+- [Save every transcript of a YouTube playlist or channel to an n8n Data table](n8n/youtube-playlist-transcripts-to-data-table)
+
 ## Use it your way
 
 - **Schedules:** run any Actor daily or weekly from Apify Console and receive only fresh results.

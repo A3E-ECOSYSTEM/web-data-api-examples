@@ -1,0 +1,511 @@
+{
+  "name": "Save YouTube playlist and channel transcripts to an n8n Data table with Apify",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Save every transcript of a YouTube playlist or channel to a Data table\n\nPaste a playlist link, a channel link or an @handle into a form. The workflow fetches the full transcript of each video and stores one row per video in an n8n **Data table**, ready for search, AI agents, RAG or export.\n\n### Who it's for\nResearchers, course builders, content teams and anyone building an AI knowledge base from a channel or a lecture playlist.\n\n### How it works\n1. **Form**: link, how many videos (1 to 500) and an optional language code (`en`, `es`, `de`...).\n2. **Check link**: if the link, video count or language code is wrong, the form says what to fix and nothing is run.\n3. **Create table**: makes the `YouTube transcripts` data table on the first run and reuses it after that.\n4. **Apify**: runs the [YouTube Transcript Scraper](https://apify.com/a3eautomatehub/youtube-transcript-scraper) Actor, which walks the playlist or channel and returns the transcript of each video.\n5. **Shape rows** keeps the useful fields; videos without captions are skipped.\n6. **Upsert by videoId**: running the same playlist again updates rows instead of duplicating them.\n7. The last form page shows how many transcripts were saved and their titles.\n\n### Setup (about 3 minutes)\n1. Install the **Apify** node (`@apify/n8n-nodes-apify`, verified, tested with 0.10.2): on n8n Cloud search \"Apify\" in the nodes panel; self-hosted, see [installing community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).\n2. Add an **Apify API** credential: [create a token](https://console.apify.com/settings/integrations) and paste it. A free Apify account works.\n3. Activate the workflow and open the form's Production URL.\n\n### Requirements\n- n8n with Data tables (tested on n8n 2.14.2, self-hosted).\n- Apify account. The Actor charges per transcript saved (US$1.50 per 1,000 on the free plan); you pay nothing for videos without captions.\n\n### Customize\n- Want SRT or VTT subtitle files? Set `includeSrt` / `includeVtt` to `true` in **Check link and build Actor input** and add matching columns.\n- Swap the Data table node for Google Sheets, Notion or a vector store to send rows elsewhere.\n",
+        "height": 900,
+        "width": 540,
+        "color": 4
+      },
+      "id": "1065c125-bc82-53f9-a7eb-247df171d7ee",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Fetch transcripts\nThe Apify node runs the Actor and waits for its dataset. Big playlists take longer: about 1 to 2 seconds per video.\nLanguage left empty = each video's spoken language.",
+        "height": 360,
+        "width": 300,
+        "color": 7
+      },
+      "id": "d2c54bad-9d59-52ea-8e63-daebd916ee63",
+      "name": "Sticky Note - Fetch",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Store without duplicates\nRows are matched on **videoId**. A second run of the same playlist refreshes existing rows and adds only new videos.",
+        "height": 360,
+        "width": 320,
+        "color": 7
+      },
+      "id": "cc1cad96-6436-586c-9d81-a483924967d7",
+      "name": "Sticky Note - Save",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1320,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Save YouTube transcripts",
+        "formDescription": "Paste a playlist or channel. Every transcript goes into your \"YouTube transcripts\" data table.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Playlist or channel link",
+              "placeholder": "https://www.youtube.com/playlist?list=...",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Maximum videos",
+              "fieldType": "number",
+              "placeholder": "25",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Transcript language",
+              "placeholder": "en (optional, leave empty for the spoken language)"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "477acb5b-c97c-517c-b60b-fafc942f31d6",
+      "name": "Playlist or channel form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -220,
+        60
+      ],
+      "webhookId": "6da3f39e-d54a-5458-88aa-c0457b2145af"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the form answers, checks them and builds the input for the Apify Actor.\nconst form = $input.first().json;\nconst link = String(form['Playlist or channel link'] || '').trim();\nconst max = Number(form['Maximum videos'] || 25);\nconst language = String(form['Transcript language'] || '').trim().toLowerCase();\n\nlet problem = '';\nconst isPlaylistOrChannel = /youtube\\.com\\/(playlist\\?list=|@|channel\\/|c\\/|user\\/)/i.test(link) || /^@[\\w.-]+$/.test(link);\nif (!isPlaylistOrChannel) {\n  problem = 'That link is not a playlist or a channel. Paste a playlist link (youtube.com/playlist?list=...), a channel link (youtube.com/@name) or an @handle.';\n} else if (!Number.isFinite(max) || max < 1 || max > 500) {\n  problem = 'Maximum videos must be a number from 1 to 500.';\n} else if (language && !/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/i.test(language)) {\n  problem = 'Use a language code such as en, es, de or pt-br, or leave the language empty.';\n}\n\nreturn [{\n  json: {\n    valid: problem === '',\n    problem,\n    source: link,\n    actorInput: {\n      playlists: [link],\n      maxVideosPerSource: Math.round(max),\n      language,\n      includeAutoGenerated: true,\n      includeTimestamps: false,\n      includeSegments: false,\n    },\n  },\n}];"
+      },
+      "id": "6a6a311f-7fa1-5ce7-ba32-33f6bee857e7",
+      "name": "Check link and build Actor input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "33750db6-c6be-5ae6-a4b8-28cfb73baf60",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3ce4eea2-a976-5523-82a6-b3f4604a7661",
+      "name": "Link and settings OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Check the form",
+        "completionMessage": "={{ $json.problem }}",
+        "options": {}
+      },
+      "id": "d6e13ff4-bfba-5f6b-bfb6-59a17a03f511",
+      "name": "Show what to fix",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        280
+      ],
+      "webhookId": "6564f5a4-8f08-5792-a51c-f293fed500e7"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "YouTube transcripts",
+        "columns": {
+          "column": [
+            {
+              "name": "videoId",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "channelName",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "sourceTitle",
+              "type": "string"
+            },
+            {
+              "name": "sourcePosition",
+              "type": "number"
+            },
+            {
+              "name": "language",
+              "type": "string"
+            },
+            {
+              "name": "isAutoGenerated",
+              "type": "boolean"
+            },
+            {
+              "name": "durationSeconds",
+              "type": "number"
+            },
+            {
+              "name": "wordCount",
+              "type": "number"
+            },
+            {
+              "name": "transcript",
+              "type": "string"
+            },
+            {
+              "name": "savedAt",
+              "type": "date"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "c24e1d23-f6c2-5857-9aed-3923ef660fc2",
+      "name": "Create transcript table (reuses existing)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "Actors",
+        "operation": "Run actor and get dataset",
+        "actorSource": "store",
+        "actorId": {
+          "__rl": true,
+          "value": "3xejPSwbyEMNFDdsj",
+          "mode": "list",
+          "cachedResultName": "YouTube Transcript Scraper: Captions & Subtitles to Text (a3eautomatehub/youtube-transcript-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/3xejPSwbyEMNFDdsj/input"
+        },
+        "customBody": "={{ JSON.stringify($('Check link and build Actor input').first().json.actorInput) }}",
+        "memory": 1024
+      },
+      "id": "f4f1a5cd-9a93-5b0d-99f4-bcd520220402",
+      "name": "Fetch transcripts with Apify",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "position": [
+        720,
+        60
+      ],
+      "credentials": {
+        "apifyApi": {
+          "id": "APIFY_CREDENTIAL_ID",
+          "name": "Apify account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// One row per video, matching the Data table columns. Records without text are skipped.\nconst savedAt = new Date().toISOString();\nconst rows = [];\nfor (const item of $input.all()) {\n  const v = item.json;\n  if (!v.videoId || !v.transcript) continue;\n  rows.push({\n    json: {\n      videoId: v.videoId,\n      title: v.title || '',\n      channelName: v.channelName || '',\n      url: v.url || `https://www.youtube.com/watch?v=${v.videoId}`,\n      sourceTitle: v.sourceTitle || '',\n      sourcePosition: Number(v.sourcePosition || 0),\n      language: v.language || '',\n      isAutoGenerated: Boolean(v.isAutoGenerated),\n      durationSeconds: Number(v.durationSeconds || 0),\n      wordCount: Number(v.wordCount || String(v.transcript).split(/\\s+/).filter(Boolean).length),\n      transcript: v.transcript,\n      savedAt,\n    },\n  });\n}\nreturn rows;"
+      },
+      "id": "7d832d13-ce6c-5b3e-b2aa-e0747cd057ca",
+      "name": "Shape transcript rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        940,
+        60
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "98ea196a-8a24-5460-a3ed-2a79c50c5b02",
+              "leftValue": "={{ $json.videoId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "758780f8-0fe1-5897-8e36-174df1f940ea",
+      "name": "Any transcripts?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "YouTube transcripts"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "videoId",
+              "condition": "eq",
+              "keyValue": "={{ $json.videoId }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "99b09e32-db16-50bf-92b9-266038e7c595",
+      "name": "Save or update by videoId",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1380,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Builds the message shown on the form's last page.\nconst saved = $input.all();\nconst source = $('Check link and build Actor input').first().json.source;\nconst words = saved.reduce((n, i) => n + Number(i.json.wordCount || 0), 0);\nconst titles = saved.slice(0, 10).map(i => `- ${i.json.title}`).join('\\n');\nconst more = saved.length > 10 ? `\\n...and ${saved.length - 10} more.` : '';\nreturn [{\n  json: {\n    title: `${saved.length} ${saved.length === 1 ? 'transcript' : 'transcripts'} saved`,\n    message: `Saved ${saved.length} ${saved.length === 1 ? 'transcript' : 'transcripts'} (${words.toLocaleString('en-US')} words) from ${source} to the \"YouTube transcripts\" data table. Videos already in the table were updated, not duplicated.\\n\\n${titles}${more}`,\n  },\n}];"
+      },
+      "id": "c062db36-345c-58d3-897c-49d7cddf6e19",
+      "name": "Count saved transcripts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "={{ $json.title }}",
+        "completionMessage": "={{ $json.message }}",
+        "options": {}
+      },
+      "id": "4655541e-c688-5f54-aabd-c49538f69ee8",
+      "name": "Show result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1820,
+        -20
+      ],
+      "webhookId": "e685274b-ce06-5abf-8a9e-7f2ef0ed2164"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "No transcripts found",
+        "completionMessage": "={{ 'None of the videos in ' + $('Check link and build Actor input').first().json.source + ' returned captions. Check that the playlist is public, or try another language code.' }}",
+        "options": {}
+      },
+      "id": "c0786784-7a25-5330-893d-39252865ed93",
+      "name": "Show no-captions message",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        1380,
+        200
+      ],
+      "webhookId": "490cc723-84d7-5ebd-b212-69ce76be1ee2"
+    }
+  ],
+  "connections": {
+    "Playlist or channel form": {
+      "main": [
+        [
+          {
+            "node": "Check link and build Actor input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check link and build Actor input": {
+      "main": [
+        [
+          {
+            "node": "Link and settings OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Link and settings OK?": {
+      "main": [
+        [
+          {
+            "node": "Create transcript table (reuses existing)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Show what to fix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create transcript table (reuses existing)": {
+      "main": [
+        [
+          {
+            "node": "Fetch transcripts with Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch transcripts with Apify": {
+      "main": [
+        [
+          {
+            "node": "Shape transcript rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape transcript rows": {
+      "main": [
+        [
+          {
+            "node": "Any transcripts?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any transcripts?": {
+      "main": [
+        [
+          {
+            "node": "Save or update by videoId",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Show no-captions message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save or update by videoId": {
+      "main": [
+        [
+          {
+            "node": "Count saved transcripts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count saved transcripts": {
+      "main": [
+        [
+          {
+            "node": "Show result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
